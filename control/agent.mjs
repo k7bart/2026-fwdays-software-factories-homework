@@ -16,9 +16,9 @@ const args = ['--print', '--output-format', 'json', '--restricted', '--strict-mc
 const visible = ['PATH', 'HOME', 'USER', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'SYSTEMROOT', 'TEMP', 'TMP', 'TMPDIR', 'LANG',
   'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS', 'ANTHROPIC_API_KEY', 'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CONFIG_DIR'];
 
-export function claude(cwd, feedback) {
+export function claude(cwd, feedback, model) {
   const env = Object.fromEntries(visible.filter(name => process.env[name]).map(name => [name, process.env[name]]));
-  const child = spawnSync(process.platform === 'win32' ? 'claude.exe' : 'claude', args, { cwd, env, input: prompt(feedback),
+  const child = spawnSync(process.platform === 'win32' ? 'claude.exe' : 'claude', model ? [...args, '--model', model] : args, { cwd, env, input: prompt(feedback),
     encoding: 'utf8', timeout: LIMITS.timeoutMs, killSignal: 'SIGKILL', maxBuffer: 4194304, windowsHide: true });
   let result;
   try { result = JSON.parse(child.stdout); } catch { result = {}; }
@@ -34,13 +34,13 @@ const snapshot = folder => Object.fromEntries(readdirSync(folder, { recursive: t
   .map(path => [path.slice(folder.length + 1), digest(readFileSync(path))]));
 
 // Одна спроба в одноразовій копії target/. Назовні виходить лише book.mjs.
-export function attempt(source, previous, feedback, execute = claude) {
+export function attempt(source, previous, feedback, model, execute = claude) {
   const cwd = mkdtempSync(join(tmpdir(), 'r-01-'));
   try {
     cpSync(source, cwd, { recursive: true });
     if (previous) cpSync(previous, join(cwd, 'book.mjs'));
     const before = snapshot(cwd);
-    const result = execute(cwd, feedback);
+    const result = execute(cwd, feedback, model);
     const after = snapshot(cwd);
     const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(name => before[name] !== after[name]);
     const outside = changed.filter(name => name !== 'book.mjs');

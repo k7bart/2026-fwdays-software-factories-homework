@@ -108,3 +108,10 @@ test('agent workspace holds only target/', posix, context => {
   lab.go('approve', 'Test');
   assert.equal(lab.go('run').status, 0);
 });
+test('chosen model reaches the agent; a flag instead of a name is refused', posix, context => {
+  const lab = factory(context, `use(process.argv.at(-2) === '--model' && process.argv.at(-1) === 'opus' ? 'fixed' : 'broken');`);
+  lab.go('approve', 'Test');
+  assert.equal(lab.go('run', 'opus').status, 0);
+  assert.notEqual(lab.go('run', '--add-dir').status, 0);
+  assert.equal(lab.calls(), 1);
+});

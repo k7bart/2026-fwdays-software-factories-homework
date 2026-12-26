@@ -7,8 +7,9 @@ import { attempt, LIMITS } from './control/agent.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const [mode, argument] = process.argv.slice(2);
-const usage = 'node factory.mjs approve "Ім’я" | demo | run | check [USD]';
+const usage = 'node factory.mjs approve "Ім’я" | demo | run [модель] | check [USD]';
 if (!['approve', 'demo', 'run', 'check'].includes(mode) || (mode === 'approve' && !argument?.trim()) ||
+  (mode === 'run' && argument !== undefined && !/^[a-z][\w.-]*$/.test(argument)) ||
   (mode === 'check' && argument !== undefined && !/^\d+(\.\d+)?$/.test(argument))) {
   throw new Error(usage);
 }
@@ -66,7 +67,7 @@ function build() {
     if (stopped()) return 'STOPPED';
     event('agent', 'attempt', `started ${number}/${LIMITS.attempts}`);
     console.log(`Спроба ${number}/${LIMITS.attempts}: агент працює в одноразовій копії target/`);
-    const { ok, bytes, usd, maker, changed, outside, denied, error } = attempt('target', previous, feedback);
+    const { ok, bytes, usd, maker, changed, outside, denied, error } = attempt('target', previous, feedback, argument);
     event('agent', 'attempt', ok ? 'finished' : `failed ${error ?? ''}`.trim());
     // Збій середовища — не відмова за правилом і не привід витрачати другу спробу.
     if (!ok || !bytes) {
