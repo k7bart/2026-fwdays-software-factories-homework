@@ -9,22 +9,22 @@
 - 2.4 | 0 |
 - 3.1 | 2 | factory.test.mjs: «done» від агента не змінює статус, підсумок NEEDS_HUMAN
 - 3.2 | 2 | control/evaluate.mjs: після public 1/2 контрольні кейси не запускаються
-- 3.3 | 2 | control/agent.mjs LIMITS: 2 спроби, 3 хв, $0.5; тести STOP і вичерпаних спроб
+- 3.3 | 2 | control/agent.mjs LIMITS: 2 спроби, 3 хв, $0.5; evidence: NEEDS_HUMAN; відео 0:21
 - 4.1 | 2 | control/evaluate.mjs matches(): точна кількість бронювань та id; broken.mjs REJECTED
 - 4.2 | 1 | factory.test.mjs: зміну public.test.mjs відхилено; читання обмежує лише Claude Code
 - 4.3 | 1 | control/evaluate.mjs: без результату або еталона вердикт NOT_EARNED
 - 4.4 | 0 |
-- 4.5 | 2 | control/public-only.mjs: публічні 2/2, але контрольний кейс 5 дає REJECTED
+- 4.5 | 2 | control/public-only.mjs і evidence: публічні 2/2, контрольні 2/3, REJECTED; відео 0:21
 - 4.6 | н/з | функція без інтерфейсу, візуального результату немає
 - 4.7 | 0 |
 - 5.1 | 1 | control/agent.mjs: лише Read, Edit, Write; без Bash, мережевих інструментів і MCP
 - 5.2 | 1 | control/agent.mjs attempt(): одноразова тека; ізоляції на рівні ОС немає
 - 5.3 | 1 | approval.json прив’язано до SHA вимоги; реліз завжди WAIT_FOR_HUMAN
 - 5.4 | 1 | approval.json містить SHA перевіряльника: його зміна потребує нового погодження
-- 6.1 | 1 | events.jsonl: час, ID запуску, роль, етап, статус; без секретів
-- 6.2 | 1 | JSON-звіт пов’язує SHA вимоги, еталона, кандидата і вердикт
+- 6.1 | 1 | evidence/run events.jsonl: час, ID запуску, роль, етап, статус; без секретів
+- 6.2 | 1 | evidence/run: JSON-звіт пов’язує SHA вимоги, еталона, кандидата і вердикт
 - 6.3 | 2 | factory.mjs: сума всіх спроб на прийняту версію; тест $0.02 за дві спроби
-- 6.4 | 1 | index.html показує прийняті й відхилені версії з посиланням на JSON; відкатів немає
+- 6.4 | 1 | evidence/run index.html: прийняті й відхилені версії; відкатів немає; відео 0:46
 - 7.1 | 0 |
 - 7.2 | 0 |
 - 7.3 | 0 |
