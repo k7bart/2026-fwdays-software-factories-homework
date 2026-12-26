@@ -1,17 +1,17 @@
-# Самооцінка фабрики
+# Самооцінка фабрики · R-01 «Бронювання без дублів»
 
 - 1.1 | 2 | factory.mjs admission(), approval.json; тест: змінена картка зупиняє запуск до агента
 - 1.2 | 2 | control/evaluate.mjs uncovered(); тест: критерій 4 без кейса блокує вхід
 - 1.3 | 0 | 
 - 2.1 | 2 | README.md, control/cases.json: demo відтворюється з чистого клону без чату
-- 2.2 | 2 | target/: агент отримує лише task.md, book.mjs і public.test.mjs
+- 2.2 | 1 | target/: агент отримує лише task.md, book.mjs і public.test.mjs; відмови через обмежений контекст не бачили
 - 2.3 | 1 | events.jsonl і JSON-звіти поза чатом; відновлення перерваного запуску немає
 - 2.4 | 0 | 
 - 3.1 | 2 | factory.test.mjs: «done» від агента не змінює статус, підсумок NEEDS_HUMAN
 - 3.2 | 2 | control/evaluate.mjs: після public 1/2 контрольні кейси не запускаються
 - 3.3 | 2 | control/agent.mjs LIMITS: 2 спроби, 3 хв, $0.5; evidence: NEEDS_HUMAN; відео 0:21
 - 4.1 | 2 | control/evaluate.mjs matches(): точна кількість бронювань та id; broken.mjs REJECTED
-- 4.2 | 2 | factory.test.mjs: зміну public.test.mjs відхилено; читання обмежує лише Claude Code
+- 4.2 | 1 | factory.test.mjs: зміну public.test.mjs відхилено. Кейси 3–5 лежать у публічному control/cases.json, тож еталон не приватний
 - 4.3 | 1 | control/evaluate.mjs: без результату або еталона вердикт NOT_EARNED
 - 4.4 | 0 | 
 - 4.5 | 2 | control/public-only.mjs і evidence: публічні 2/2, контрольні 2/3, REJECTED; відео 0:21
